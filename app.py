@@ -26,6 +26,20 @@ PAGE = """
 {% if results is not none %}
   <ul>{% for s in results %}<li><a href="{{ s.link }}">{{ s.name }}</a></li>{% else %}<li>No matches</li>{% endfor %}</ul>
 {% endif %}
+<script>
+  const list = document.querySelector("ul");
+  if (list) {
+    const box = document.createElement("input");
+    box.placeholder = "Search these results";
+    list.before(box);
+    box.addEventListener("input", () => {
+      const text = box.value.toLowerCase();
+      list.querySelectorAll("li").forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(text) ? "" : "none";
+      });
+    });
+  }
+</script>
 """
 
 @app.route("/", methods=["GET", "POST"])
