@@ -8,9 +8,10 @@ A Flask web app that suggests central government schemes based on age and annual
 - 30 schemes stored in a JSON file
 - Filters by age and income
 - Mobile-friendly page
+- Instant search within results using JavaScript
 
 ## Tech
-Python, Flask, HTML, CSS, JSON
+Python, Flask, JavaScript, HTML, CSS, JSON
 
 ## Run locally
     pip install -r requirements.txt
