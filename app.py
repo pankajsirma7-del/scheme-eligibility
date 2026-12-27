@@ -48,6 +48,12 @@ PAGE = """
   <form method="post" action="#results" class="box">
     Age: <input type="number" name="age" min="0" value="{{ request.form.get('age', '') }}" required>
     Annual family income (₹): <input type="number" name="income" min="0" value="{{ request.form.get('income', '') }}" required>
+        Gender:
+    <select name="gender" style="display:block;width:100%;padding:12px;margin:6px 0 16px">
+      <option value="">Prefer not to say</option>
+      <option value="female" {% if request.form.get('gender') == 'female' %}selected{% endif %}>Female</option>
+      <option value="male" {% if request.form.get('gender') == 'male' %}selected{% endif %}>Male</option>
+    </select>
     <button>Check eligibility</button>
   </form>
 </section>
@@ -109,7 +115,8 @@ def home():
         income = int(request.form["income"])
         results = [s for s in SCHEMES
                    if s["min_age"] <= age <= s["max_age"]
-                   and (s["max_income"] is None or income <= s["max_income"])]
+                                     and (s["max_income"] is None or income <= s["max_income"])
+                   and not (request.form.get("gender") == "male" and s.get("gender") == "female")]
     return render_template_string(PAGE, results=results)
 
 if __name__ == "__main__":
