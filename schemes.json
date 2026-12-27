@@ -1,0 +1,4 @@
+[
+  {"name": "Sample Student Scheme", "min_age": 16, "max_age": 25, "max_income": 250000, "link": "https://www.myscheme.gov.in"},
+  {"name": "Sample Senior Scheme", "min_age": 60, "max_age": 120, "max_income": 300000, "link": "https://www.myscheme.gov.in"}
+]

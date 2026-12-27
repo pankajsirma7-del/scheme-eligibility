@@ -1,12 +1,11 @@
+import json
+
 from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
 
-# Sample data only. We'll replace it with real schemes later.
-SCHEMES = [
-    {"name": "Sample Student Scheme", "min_age": 16, "max_age": 25, "max_income": 250000},
-    {"name": "Sample Senior Scheme", "min_age": 60, "max_age": 120, "max_income": 300000},
-]
+with open("schemes.json", encoding="utf-8") as f:
+    SCHEMES = json.load(f)
 
 PAGE = """
 <h1>Government Scheme Eligibility</h1>
@@ -16,7 +15,7 @@ PAGE = """
   <button>Check</button>
 </form>
 {% if results is not none %}
-  <ul>{% for s in results %}<li>{{ s.name }}</li>{% else %}<li>No matches</li>{% endfor %}</ul>
+  <ul>{% for s in results %}<li><a href="{{ s.link }}">{{ s.name }}</a></li>{% else %}<li>No matches</li>{% endfor %}</ul>
 {% endif %}
 """
 
